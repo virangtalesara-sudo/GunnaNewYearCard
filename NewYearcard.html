@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pull a string</title>
+<meta name="claude:search" content="An online New Year 2027 greeting card for a sister. Seven ribbons with jokes hang from a closed card, only one opens it, and there are three tries. Inside is a scrapbook with messages and two photos. Warm sunset colours, marigold garlands, floating hearts, heart confetti and a beating heart to tap for hugs. Also: e-card, greeting card game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#5a1230;--rasp:#c2255c;--coral:#ef5a3c;--mango:#ff9f2e;--sun:#ffd060;--cream:#fff6e0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--sun);color:var(--ink);font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.sky{position:relative;overflow:hidden;background:linear-gradient(#b81d5e,#e63f5c 32%,#ff7d5a 60%,#ffc163);
+ padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.toran{position:absolute;top:0;left:50%;width:1600px;max-width:none;margin-left:-800px;pointer-events:none}
+.hills{position:absolute;bottom:-1px;left:0;width:100%;height:34%;pointer-events:none}
+.lamp{position:absolute;width:54px;animation:bob 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{to{transform:translateY(-22px) rotate(4deg)}}
+
+/* the game */
+#game{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:92px;padding-bottom:20px}
+#game h1{color:#fff;font-size:clamp(30px,5vw,46px);text-align:center;position:relative}
+.say{position:relative;z-index:3;background:var(--cream);border-radius:20px;padding:9px 18px;margin:12px 0 18px;text-align:center;max-width:440px;min-height:46px;line-height:1.3}
+.say::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--cream)}
+.say.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.05)}}
+.tries{display:block;font-weight:700;color:var(--rasp);font-size:15px}
+.card{position:relative;z-index:2;width:min(430px,100%);aspect-ratio:43/27;perspective:1400px}
+.card.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-9px) rotate(-1.5deg)}75%{transform:translateX(9px) rotate(1.5deg)}}
+.in,.cover{position:absolute;inset:0;border-radius:14px;overflow:hidden}
+.in{background:var(--cream);display:grid;place-content:center;text-align:center;box-shadow:0 14px 0 -4px #8f1a4888}
+.in b{font-size:clamp(30px,8vw,44px);line-height:1;color:var(--rasp)}
+.cover{transform-origin:left;transition:transform 1.3s cubic-bezier(.6,0,.3,1);backface-visibility:hidden}
+.cover svg{width:100%;height:100%;display:block}
+.open .cover{transform:rotateY(-125deg)}
+#strips{position:relative;z-index:1;display:flex;justify-content:center;gap:clamp(4px,1.2vw,9px);margin-top:-14px;width:min(400px,100%);height:290px}
+.strip{--p:0px;flex:1;max-width:48px;height:calc(var(--h)*1px);padding:26px 0 20px;touch-action:none;user-select:none;-webkit-user-select:none;
+ writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;line-height:1;white-space:nowrap;
+ background:linear-gradient(#0003,#0000 26px),var(--c);color:var(--t);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 13px),0 100%);
+ transform:translateY(var(--p));transition:transform .25s;transform-origin:top}
+.strip:hover{--p:8px}
+.strip.drag{transition:none}
+.strip.gone{pointer-events:none;transform:translateY(90vh) rotate(24deg);opacity:0;transition:transform .9s cubic-bezier(.5,0,.9,.6),opacity .3s .6s}
+.strip.win{pointer-events:none;transform:translateY(30px)}
+.done .strip{pointer-events:none}
+.btn{background:var(--rasp);color:#fff;font-weight:700;border-radius:99px;padding:11px 24px;min-height:46px}
+.btn:hover{background:#a41b4b}
+#please{margin-top:8px}
+
+.strip::after{content:"\2665\FE0E";margin-top:9px;font-size:17px}
+.heart{position:absolute;pointer-events:none;animation:bob 5s ease-in-out infinite alternate}
+.tries i{font-style:normal;font-size:24px;line-height:1;margin:0 2px;display:inline-block}.tries i.x{opacity:.28;transform:rotate(-14deg)}
+.tries small{display:block;font-size:14px}
+/* inside the card */
+.pic .stick{position:absolute;right:-16px;bottom:-14px;width:62px;height:62px;transform:rotate(14deg);z-index:2}.flip .pic .stick{right:auto;left:-16px;transform:rotate(-14deg)}
+.hug{text-align:center;margin-top:44px}
+#hug{background:none;padding:0;width:190px;height:176px;position:relative;animation:beat 1.3s infinite}
+#hug svg{width:100%;height:100%;display:block}
+#hug span{position:absolute;inset:0 0 16px;display:grid;place-content:center;color:#fff;font-weight:800;font-size:20px;line-height:1.1}
+#hug:active{animation:none;transform:scale(.9)}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.09)}28%{transform:scale(1.02)}}
+#hugs{font:700 21px/1.4 Kalam,cursive;margin:8px auto 0;max-width:420px;min-height:60px}
+#inside{padding-top:120px;padding-bottom:70px;min-height:100vh}
+.page{position:relative;max-width:980px;margin:auto}
+#inside h2{color:#fff;font-size:clamp(42px,9vw,84px);text-align:center;margin-bottom:clamp(28px,5vw,52px)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-bottom:clamp(34px,5vw,60px)}
+.row.flip .note{order:2}
+.note{position:relative;background:var(--cream);border-radius:6px;padding:34px clamp(20px,4vw,36px) 30px;font:400 20px/1.6 Kalam,"Segoe Print",cursive;white-space:pre-line;overflow-wrap:break-word;transform:rotate(-1.2deg);box-shadow:7px 9px 0 #8f1a4840}
+.flip .note{transform:rotate(1.2deg);background:#ffe7c2}
+.note::before,.pic::before{content:"";position:absolute;top:-13px;left:50%;width:104px;height:27px;margin-left:-52px;background:#f7799ccc;transform:rotate(-3deg)}
+.pic::before{background:#ffd873d9;transform:rotate(4deg);z-index:1}
+.pic{position:relative;margin:0;background:#fff;padding:14px 14px 10px;transform:rotate(3deg);box-shadow:7px 9px 0 #8f1a4840;transition:transform .3s}
+.flip .pic{transform:rotate(-3deg)}
+.pic:hover{transform:rotate(0) scale(1.03)}
+.pic>div{aspect-ratio:1;background:linear-gradient(#ff8a5c,#ffc65c);overflow:hidden}
+.pic img,.pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.pic figcaption{font:400 19px/1.4 Kalam,cursive;text-align:center;padding-top:9px}
+.last{max-width:620px;margin:auto;text-align:center;transform:none}
+.sign{display:block;font-weight:700;font-size:27px;color:var(--rasp);margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn.alt{background:var(--cream);color:var(--ink)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.row.flip .note{order:0}.pic{width:min(320px,90%);margin:auto}.lamp{opacity:.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mari" viewBox="-30 -30 60 60"><g fill="none" stroke-linecap="round">
+<circle r="20" stroke="#e8590c" stroke-width="13" stroke-dasharray="0 10.47"/><circle r="12" stroke="#ff8a1f" stroke-width="11" stroke-dasharray="0 8.38"/><circle r="5" stroke="#ffc13d" stroke-width="8" stroke-dasharray="0 5.24"/></g></symbol>
+<symbol id="love" viewBox="0 0 100 92"><path d="M50 90C16 64 2 46 2 27A25 25 0 0 1 50 18A25 25 0 0 1 98 27C98 46 84 64 50 90Z" fill="currentColor"/><path d="M50 90C84 64 98 46 98 27C96 50 74 66 42 83Z" fill="#5a1230" opacity=".22"/><path d="M14 30Q15 15 28 13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/></symbol>
+<symbol id="toran" viewBox="0 0 1600 130"><g fill="none" stroke-linecap="round">
+<path id="g" d="M0 8Q100 130 200 8T400 8" stroke="none"/>
+<path d="M0 6Q100 120 200 6Q300 120 400 6Q500 120 600 6Q700 120 800 6Q900 120 1000 6Q1100 120 1200 6Q1300 120 1400 6Q1500 120 1600 6" stroke="#ffb52e" stroke-width="19" stroke-dasharray="0 17"/>
+<path d="M0 6Q100 120 200 6Q300 120 400 6Q500 120 600 6Q700 120 800 6Q900 120 1000 6Q1100 120 1200 6Q1300 120 1400 6Q1500 120 1600 6" stroke="#ff7a1a" stroke-width="9" stroke-dasharray="0 17"/>
+<path d="M200 6V84M400 6V84M600 6V84M800 6V84M1000 6V84M1200 6V84M1400 6V84" stroke="#ffe08a" stroke-width="15" stroke-dasharray="0 15.6"/></g></symbol>
+<symbol id="lamp" viewBox="0 0 54 76"><path d="M10 8Q27-3 44 8L50 52Q27 66 4 52Z" fill="#ffe08a"/><path d="M27 2Q46 2 44 8L50 52Q40 59 27 59Z" fill="#ffb84a"/><path d="M4 52Q27 66 50 52L47 59Q27 71 7 59Z" fill="#c2255c"/></symbol>
+</defs></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+<section class="sky" id="game">
+ <svg class="toran" viewBox="0 0 1600 130" aria-hidden="true"><use href="#toran"/></svg>
+ <svg class="hills" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130Q160 20 330 120T660 90T1000 110V300H0Z" fill="#ffab45"/><path d="M0 200Q210 90 430 190T1000 160V300H0Z" fill="#f9773f"/><path d="M0 260Q260 170 540 245T1000 225V300H0Z" fill="#d93a55"/></svg>
+ <svg class="lamp" style="left:7%;top:30%" viewBox="0 0 54 76" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="lamp" style="right:9%;top:23%;animation-delay:-3s" viewBox="0 0 54 76" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="lamp" style="left:17%;top:56%;width:36px;animation-delay:-2s" viewBox="0 0 54 76" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="lamp" style="right:18%;top:52%;width:38px;animation-delay:-5s" viewBox="0 0 54 76" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="heart" style="left:3%;top:17%;width:38px;color:#ff9db5" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:4%;top:44%;width:46px;animation-delay:-2s;color:#ffd0d9" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="left:11%;top:44%;width:28px;animation-delay:-3s;color:#ffe0a0" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:24%;top:20%;width:24px;animation-delay:-1s;color:#ff9db5" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="left:4%;top:74%;width:50px;animation-delay:-4s;color:#c2255c" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:6%;top:78%;width:40px;animation-delay:-2.5s;color:#ffd0d9" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg>
+ <h1 id="hello"></h1>
+ <div class="say" id="say" aria-live="polite"><span id="line"></span><span class="tries" id="tries"></span></div>
+ <div class="card" id="card">
+  <div class="in"><b>Love you,<br>Gunnaaaaa ♥︎</b></div>
+  <div class="cover"><svg viewBox="0 0 430 270" role="img" aria-label="Card cover: a smiling sun rising under the number 2027">
+   <rect width="430" height="270" fill="#ffd466"/><g id="rays" fill="#ffbf3f"></g>
+   <text x="215" y="106" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="112" fill="#c2255c">2027</text>
+   <circle cx="215" cy="246" r="100" fill="#ef5a3c"/><path d="M215 146A100 100 0 0 1 215 346A130 130 0 0 0 215 146" fill="#d9433a"/>
+   <svg x="166" y="190" width="28" height="26" viewBox="0 0 100 92" color="#ffd0d9"><use href="#love"/></svg><path d="M238 204q9-10 18 0" fill="none" stroke="#5a1230" stroke-width="6" stroke-linecap="round"/>
+   <path d="M186 224Q216 256 246 224Z" fill="#fff6e0" stroke="#5a1230" stroke-width="5" stroke-linejoin="round"/><circle cx="162" cy="224" r="10" fill="#ff8f6b"/><circle cx="269" cy="224" r="10" fill="#ff8f6b"/>
+   <use href="#mari" x="-22" y="196" width="96" height="96"/><use href="#mari" x="48" y="222" width="62" height="62"/><use href="#mari" x="356" y="196" width="96" height="96"/><use href="#mari" x="320" y="222" width="62" height="62"/>
+   <svg x="22" y="28" width="40" height="37" viewBox="0 0 100 92" color="#ef5a3c"><use href="#love"/></svg><svg x="368" y="28" width="40" height="37" viewBox="0 0 100 92" color="#ef5a3c"><use href="#love"/></svg><rect x="5" y="5" width="420" height="260" rx="11" fill="none" stroke="#fff6e0" stroke-width="4"/></svg></div>
+ </div>
+ <div id="strips"></div>
+</section>
+
+<section class="sky" id="inside" hidden>
+ <svg class="toran" viewBox="0 0 1600 130" aria-hidden="true"><use href="#toran"/></svg>
+ <svg class="heart" style="left:3%;top:7%;width:44px;color:#ff9db5" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:4%;top:5%;width:34px;animation-delay:-2s;color:#ffd0d9" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="left:1%;top:47%;width:36px;animation-delay:-3s;color:#ffe0a0" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:2%;top:52%;width:52px;animation-delay:-1s;color:#c2255c" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="left:6%;top:84%;width:58px;animation-delay:-4s;color:#e63f5c" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg><svg class="heart" style="right:8%;top:88%;width:40px;animation-delay:-2s;color:#fff0c9" viewBox="0 0 100 92" aria-hidden="true"><use href="#love"/></svg>
+ <div class="page">
+  <h2 id="title" tabindex="-1"></h2>
+  <div class="row"><div class="note" id="m1"></div><figure class="pic" id="p1"></figure></div>
+  <div class="row flip"><div class="note" id="m2"></div><figure class="pic" id="p2"></figure></div>
+  <div class="note last"><span id="m3"></span><span class="sign" id="sign"></span></div>
+  <div class="hug"><button id="hug"><svg viewBox="0 0 100 92" color="#c2255c" aria-hidden="true"><use href="#love"/></svg><span>Virtual 🫂</span></button><p id="hugs" aria-live="polite"></p></div>
+  <div class="acts"><button class="btn alt" id="again">Play the strings again</button></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+/* ====== EVERYTHING PERSONAL LIVES HERE ====== */
+const CARD={
+ hello:"GUNNAAA!!! This one's for you!!",
+ title:"Happy New Year to my FAVVV GUNNAA",
+ message1:"Meriiii Chotii Gunnaa, You know, tho me kaafi baar keh chukaa hu, You Hold a very special place in my heart. You areee my Sabsee Favvvvv behen.🫂 I always wanna keep you close too my heart. Thoo Me replacement hu prr tu mere liye hamesha highest priority rahegii🧿😉, Your words mean a lot to me and I loved Every single second that we spent together and would would want to spend a million trillion more, more than that actually. I am so So SOOO lucky to have you in my life You don't even know and which is a reason why I am soo Soo possessive abt you. And no i can't share you with anyone.😏 I remember, You did not call me and tell me about the mishap until mera exam khatam nahi hogaya tha and us din I felt like the luckiest bhai in the world, tho I feel like that everyday. Exams ke time you're soo considerate and tu literrally mujhe subha uthke wish karti hai Best of luck jabki you can sleep. You make cards for me, you wish the best for me at 11:11, No one will ever understand how much I love you for that.\n\nTerko pata hai you mean soo much to me that I don't remember crying for someone or being soooo attached to someone except you well obvi tu mere ghar aur dil ka bada hissa hai. May god bless this bond that it never breaks and stays strong forever, All the precious moments apan se sath me bitae. I remember your Cutee face smiling on the video call, Tu jab ruth jati hai aur me manata hu, me jab tujhe ched ta hu, tu jab mujhe chedti hai, these are moments locked in my heart forever ILYSSSSSMMMMMMMM Gunna Darling🫂😘🧿✨🥰",
+ message2:"You are the Purest of pure soul I've ever met and TU KITNII ZYADDAAA CUTEE HAI!!!🥰🫂😘 Tune mujhe bet harne literally chocolate di thi, mere paas abhi bhi uskaa photo hai😂, aur Para? I could write a whole book for you but IK tu itni aalsi hai ki tu padegi hi ni. Itna comfy ho chuka hu tere sath, Me vid calls pe tujhse lad leta hu. Tune mujhe itna kuch sikhaya you don't even know, Ive seen a better person in me because I met you and tere bin patani mera kya hota. meko ussually chizze yaad nhii rehti par things which matter to me stick w me. I remember you falling asleep while I singing a song to you + tu kabhi kabhi itni mature and considerate banjati hai ki i askk oiii meri chotii gunna kahaa haii🫂😆🧿😋 You showing your entire gallery on Vid Calls, tere gao ke bare me, tere bachpan ke bare me and can't forget about itniii sundar aur sweet Kakisaa. Tere sath subha Rani Road aana, Tanna ke ghar tujhse milnee ana, Tere sath tujhko chodne ke bahane bahr ghumne nikalnaa, navratri tere saath manana. I wish I could live in these moments forever.🧿✨🥰 \n\n I want to go on a big trip with you. Apne parents ko manaa yrr. Is saal before I go to college, I want to spend a lot of time with you.",
+ message3:"I am the Luckiest bhaii, And You are the bestt behen I could ever have. May god bless your 2027 with all the Worldly Happiness and Success and Remeber, Ill be always there for you and you'll always Have my shoulder. Tere Liyee Kuchhbhii Babydoll 🫂😘😉 ",
+ sign:"Love you always, Virang",
+ photo1:{src:"",caption:"Caption for photo 1"},
+ photo2:{src:"",caption:"Caption for photo 2"}
+};
+/* [written on the strip, what the card says if it is the wrong one] */
+const STRIPS=[
+ ["Agr me bandar to ye khichungi","Mujhe pata tha. Bandar!!!😂😏."],
+ ["Meko Jute pehene nahi aate","HEHEHE mujhee pata hai. These traps are made with love.😘✨"],
+ ["Virang mera Fav bhai hai","Awwwww tu Merrii SABSEE FAVV Choti Gunna hai."],
+ ["Yeh wala mat khichna","Tu kabhi nahi sunti and I love that about you."],
+ ["Pull if you miss me","Awwwwwwww, meri gunnaa you do.🫂😘😏 Koina yeh wala galat tha."],
+ ["I love you bhaiii","No, I love you more Gunnaa. Try again.😉"],
+ ["Teraaa annoying bhaiii","Annoying, haaaa pr, always on your side.🫂🧿"]
+];
+/* what she reads each time she taps the big heart */
+const HUGS=["Ek mera wala hug, delivered.","Two. The second tighter hug. Meko aata hai hug karna😏😆","Three. Awwwww meriii Cutiiie🫂🧿.","Four. You can have as many as you want🫂✨🥰🧿, you know.","Five. Betuu apne bich kitni bhi doori ho, I ll be always close to you🫂😘🧿","Unlimited hugs unlocked. Valid forever Gunnaa🫂."];
+/* ============================================ */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LOOK=[['#c2255c','#fff'],['#fff0c9','#5a1230'],['#a3164a','#fff'],['#ffc93c','#5a1230'],['#8f1a48','#fff'],['#ffb3a0','#5a1230'],['#b3271e','#fff']],LEN=[236,262,244,270,240,258,234];
+let tries,win,over;
+$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path d="M215 246L195 -190L235 -190Z" transform="rotate(${i*30} 215 246)"/>`).join('');
+for(const k of ['hello','title','sign'])$(k).textContent=CARD[k];
+$('m1').textContent=CARD.message1;$('m2').textContent=CARD.message2;$('m3').textContent=CARD.message3;
+for(const n of [1,2]){
+ const p=CARD['photo'+n],box=document.createElement('div'),cap=document.createElement('figcaption');
+ if(p.src){const im=new Image();im.src=p.src;im.alt=p.caption;box.append(im)}
+ else box.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Space for photo ${n}"><circle cx="146" cy="54" r="24" fill="#fff0c9"/><path d="M0 150Q50 80 104 140T200 118V200H0Z" fill="#ef5a3c"/><path d="M0 176Q80 126 200 172V200H0Z" fill="#c2255c"/><text x="100" y="104" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="20" fill="#5a1230">Photo ${n} goes here</text></svg>`;
+ cap.textContent=p.caption;$('p'+n).append(box,cap);
+ $('p'+n).insertAdjacentHTML('beforeend',`<svg class="stick" viewBox="0 0 100 92" color="${n==1?'#e63f5c':'#ff8fab'}" aria-hidden="true"><use href="#love"/></svg>`);
+}
+function say(t){$('line').textContent=t;const s=$('say');s.classList.remove('pop');s.offsetWidth;s.classList.add('pop')}
+function count(t){if(t!=null)return $('tries').textContent=t;$('tries').innerHTML=[0,1,2].map(i=>`<i aria-hidden="true"${i<tries?'':' class="x"'}>\u2665\uFE0E</i>`).join('')+`<small>${tries+(tries==1?' try left':' tries left')}</small>`}
+function start(){
+ tries=3;over=false;win=Math.floor(Math.random()*STRIPS.length);
+ $('inside').hidden=true;hugs=0;$('hugs').textContent='';$('game').hidden=false;$('card').className='card';
+ const box=$('strips');box.className='';box.replaceChildren(...STRIPS.map(([t,r],i)=>{
+  const b=document.createElement('button');b.className='strip';b.textContent=t;
+  b.style.cssText=`--c:${LOOK[i%7][0]};--t:${LOOK[i%7][1]};--h:${LEN[i%7]}`;
+  let y0=null,d=0;
+  b.onpointerdown=e=>{y0=e.clientY;d=0;b.setPointerCapture(e.pointerId);b.classList.add('drag')};
+  b.onpointermove=e=>{if(y0!==null){d=Math.max(0,Math.min(70,e.clientY-y0));b.style.setProperty('--p',d+'px')}};
+  b.onpointerup=b.onpointercancel=()=>{y0=null;b.classList.remove('drag');b.style.removeProperty('--p')};
+  b.onclick=()=>{if(d>6&&d<28)return;d=0;pull(b,i,r)};
+  return b}));
+ $('line').textContent='Seven strings, one opens the card😏😉. Ghutno ka puraa zor lagaa.';count();
+}
+function pull(b,i,r){
+ if(over||b.classList.contains('gone'))return;
+ if(i===win){b.classList.add('win');say('Ohhh shitt teko kese mila! Tera gutna to thik haina?😂.');count('Opening...');return open()}
+ b.classList.add('gone');b.disabled=true;tries--;say(r);count();
+ const c=$('card');c.classList.remove('no');c.offsetWidth;c.classList.add('no');
+ if(!tries){over=true;$('strips').classList.add('done');
+  setTimeout(()=>{say('Hehe Gvar sab galat. but lucky for you, I love you anyway.🧿');count('');
+   const p=document.createElement('button');p.className='btn';p.id='please';p.textContent='Click on "Virang Mera Fav bhai hai" to hi khulega';
+   p.onclick=()=>{p.disabled=true;say('Knew it😘😏😆😉. Screenshotted forever.');open()};$('tries').append(p);p.focus({preventScroll:true})},calm?0:1500)}
+}
+function open(){
+ over=true;$('strips').classList.add('done');
+ setTimeout(()=>{$('card').classList.add('open');boom()},calm?0:600);
+ setTimeout(inside,calm?700:2700);
+}
+function inside(){$('game').hidden=true;$('inside').hidden=false;scrollTo(0,0);$('title').focus({preventScroll:true});boom()}
+let hugs=0;$('hug').onclick=()=>{$('hugs').textContent=HUGS[Math.min(hugs++,HUGS.length-1)];boom()};$('again').onclick=()=>{start();scrollTo(0,0)};
+const cv=$('fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function boom(){
+ if(calm)return;const w=cv.width=innerWidth,h=cv.height=innerHeight,C=['#fff6e0','#ffd060','#ff7a1a','#c2255c','#ff9db5','#fff'];
+ for(let i=0;i<150;i++){const l=i%2;bits.push({x:l?0:w,y:h*.75,vx:(l?1:-1)*(2+Math.random()*w/70),vy:-7-Math.random()*h/55,s:6+Math.random()*8,a:Math.random()*6,v:Math.random()*.3-.15,c:C[i%6],h:i%5<3})}
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){
+ cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.height+30);
+ for(const b of bits){b.vx*=.98;b.vy=Math.min(4,b.vy+.3);b.x+=b.vx;b.y+=b.vy;b.a+=b.v;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;if(b.h){const z=b.s*1.1;cx.rotate(-b.a+Math.sin(b.a)*.5);cx.beginPath();cx.moveTo(0,z);cx.bezierCurveTo(-z*1.7,-z*.1,-z*.8,-z*1.2,0,-z*.4);cx.bezierCurveTo(z*.8,-z*1.2,z*1.7,-z*.1,0,z);cx.fill()}else cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2*Math.abs(Math.cos(b.a*2))+2);cx.restore()}
+ raf=bits.length?requestAnimationFrame(tick):0}
+start();if(location.hash==='#inside')inside();
+}
+</script>
+
+</body></html>
